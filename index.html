@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ETHEREAL APPAREL — Beyond Reality</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#000000;
+    --black-raised:#0a0a0a;
+    --black-soft:#121012;
+    --white:#ffffff;
+    --red:#5A0000;
+    --red-bright:#8a0000;
+    --pink:#F3B6C4;
+    --smoke:#3a3a3a;
+    --smoke-light:#6b6b6b;
+    --line: rgba(255,255,255,0.08);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--black);
+    color:var(--white);
+    font-family:'Space Grotesk', sans-serif;
+    overflow-x:hidden;
+    cursor:default;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--red);color:var(--white);}
+
+  .display{font-family:'Anton', sans-serif; text-transform:uppercase; letter-spacing:0.01em;}
+  .mono{font-family:'JetBrains Mono', monospace; letter-spacing:0.04em;}
+
+  a{color:inherit; text-decoration:none;}
+  button{font-family:inherit; background:none; border:none; color:inherit; cursor:pointer;}
+  img{display:block; max-width:100%;}
+
+  /* ---------- scrollbar ---------- */
+  ::-webkit-scrollbar{width:6px;}
+  ::-webkit-scrollbar-track{background:var(--black);}
+  ::-webkit-scrollbar-thumb{background:var(--red); border-radius:0;}
+
+  /* ---------- focus ---------- */
+  a:focus-visible, button:focus-visible, input:focus-visible{
+    outline:2px solid var(--pink);
+    outline-offset:3px;
+  }
+
+  /* ---------- noise overlay ---------- */
+  .noise{
+    position:fixed; inset:0; z-index:999; pointer-events:none;
+    opacity:0.035; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- cursor glow ---------- */
+  .cursor-glow{
+    position:fixed; top:0; left:0; width:500px; height:500px;
+    border-radius:50%; pointer-events:none; z-index:2;
+    background:radial-gradient(circle, rgba(90,0,0,0.18) 0%, rgba(243,182,196,0.05) 40%, transparent 70%);
+    transform:translate(-50%,-50%);
+    will-change:transform; transition:opacity .3s ease;
+  }
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:fixed; top:0; left:0; right:0; z-index:200;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:28px 5vw;
+    mix-blend-mode:difference;
+    transition: padding .4s ease;
+  }
+  .nav.scrolled{ padding:16px 5vw; backdrop-filter: blur(6px); }
+  .nav-logo{font-size:1.1rem; font-weight:700; letter-spacing:0.15em;}
+  .nav-links{display:flex; gap:36px; font-size:0.8rem; letter-spacing:0.12em;}
+  .nav-links a{position:relative; padding-bottom:4px;}
+  .nav-links a::after{
+    content:''; position:absolute; left:0; bottom:0; width:0; height:1px;
+    background:var(--white); transition:width .35s cubic-bezier(.16,1,.3,1);
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-icons{display:flex; gap:22px; align-items:center; font-size:0.8rem;}
+  .nav-icons button{display:flex; align-items:center; gap:6px;}
+  .bag-count{
+    font-size:0.65rem; background:var(--white); color:var(--black);
+    width:16px; height:16px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  }
+  .menu-toggle{display:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; height:100vh; width:100%;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    overflow:hidden;
+    background:radial-gradient(ellipse at 50% 30%, #0d0606 0%, #000000 65%);
+  }
+  #particles{position:absolute; inset:0; z-index:1;}
+  .hero-grain{position:absolute; inset:0; z-index:1; background:radial-gradient(circle at 50% 50%, transparent 40%, #000 100%); pointer-events:none;}
+  .hero-content{position:relative; z-index:3; text-align:center; padding:0 24px;}
+  .hero-eyebrow{
+    font-size:0.72rem; letter-spacing:0.35em; color:var(--pink);
+    margin-bottom:28px; opacity:0; display:block;
+  }
+  .hero-title{
+    font-size:clamp(3.2rem, 11vw, 9rem); line-height:0.92;
+    color:var(--white);
+    text-shadow: 0 0 60px rgba(90,0,0,0.5);
+  }
+  .hero-title .line{display:block; overflow:hidden;}
+  .hero-title .line span{display:inline-block; transform:translateY(110%); opacity:0;}
+  .hero-sub{
+    margin-top:26px; font-size:clamp(1rem,2.4vw,1.4rem);
+    color:var(--smoke-light); font-weight:300; letter-spacing:0.04em;
+    opacity:0;
+  }
+  .hero-sub em{color:var(--pink); font-style:normal; font-weight:500;}
+  .hero-ctas{
+    margin-top:52px; display:flex; gap:18px; justify-content:center; flex-wrap:wrap;
+    opacity:0;
+  }
+  .btn{
+    padding:17px 38px; font-size:0.78rem; letter-spacing:0.18em;
+    border:1px solid var(--white); position:relative; overflow:hidden;
+    transition:color .4s ease, border-color .4s ease;
+  }
+  .btn span{position:relative; z-index:2;}
+  .btn::before{
+    content:''; position:absolute; inset:0; background:var(--white);
+    transform:translateY(101%); transition:transform .45s cubic-bezier(.16,1,.3,1); z-index:1;
+  }
+  .btn:hover{color:var(--black);}
+  .btn:hover::before{transform:translateY(0);}
+  .btn-outline{border:1px solid var(--smoke);}
+  .btn-outline::before{background:var(--pink); }
+  .btn-outline:hover{color:var(--black); border-color:var(--pink);}
+
+  .scroll-cue{
+    position:absolute; bottom:38px; left:50%; transform:translateX(-50%);
+    display:flex; flex-direction:column; align-items:center; gap:10px;
+    z-index:3; opacity:0;
+  }
+  .scroll-cue .coord{font-size:0.62rem; color:var(--smoke-light);}
+  .scroll-line{width:1px; height:46px; background:linear-gradient(to bottom, var(--white), transparent); position:relative; overflow:hidden;}
+  .scroll-line::after{
+    content:''; position:absolute; top:-100%; left:0; width:100%; height:50%;
+    background:var(--pink); animation:scrollDrip 2.2s ease-in-out infinite;
+  }
+  @keyframes scrollDrip{ 0%{top:-50%;} 100%{top:100%;} }
+
+  /* ---------- MARQUEE ---------- */
+  .marquee-section{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:22px 0; background:var(--black-raised); overflow:hidden;
+  }
+  .marquee-track{display:flex; white-space:nowrap; width:max-content; animation:marquee 28s linear infinite;}
+  .marquee-track span{
+    font-family:'Anton', sans-serif; font-size:1.6rem; padding:0 28px;
+    color:transparent; -webkit-text-stroke:1px var(--smoke);
+    display:flex; align-items:center; gap:28px;
+  }
+  .marquee-track span.solid{-webkit-text-stroke:0; color:var(--red-bright);}
+  @keyframes marquee{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  /* ---------- SECTION shared ---------- */
+  section{position:relative; padding:140px 5vw;}
+  .section-head{display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:64px; flex-wrap:wrap; gap:24px;}
+  .section-tag{font-size:0.72rem; color:var(--pink); letter-spacing:0.3em; margin-bottom:14px; display:block;}
+  .section-title{font-size:clamp(2.4rem,6vw,5rem); line-height:0.95;}
+  .section-desc{max-width:340px; color:var(--smoke-light); font-size:0.92rem; line-height:1.6; font-weight:300;}
+  .reveal{opacity:0; transform:translateY(40px); transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1);}
+  .reveal.visible{opacity:1; transform:translateY(0);}
+
+  /* ---------- COLLECTION ---------- */
+  .filters{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:48px;}
+  .filter-btn{
+    padding:10px 20px; font-size:0.72rem; letter-spacing:0.12em; border:1px solid var(--smoke);
+    color:var(--smoke-light); transition:all .3s ease;
+  }
+  .filter-btn.active, .filter-btn:hover{border-color:var(--white); color:var(--white);}
+  .filter-btn.active{background:var(--white); color:var(--black);}
+
+  .grid{display:grid; grid-template-columns:repeat(4,1fr); gap:2px; background:var(--line);}
+  @media(max-width:1100px){.grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:560px){.grid{grid-template-columns:1fr;}}
+
+  .card{
+    position:relative; background:var(--black-raised); aspect-ratio:3/4;
+    overflow:hidden; cursor:pointer;
+  }
+  .card-visual{
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    transition:transform .7s cubic-bezier(.16,1,.3,1);
+  }
+  .card:hover .card-visual{transform:scale(1.06);}
+  .card-mark{
+    font-family:'Anton',sans-serif; font-size:3.4rem; opacity:0.9; text-align:center; line-height:1;
+    mix-blend-mode:overlay;
+  }
+  .card-tint{position:absolute; inset:0; transition:opacity .5s ease;}
+  .card-info{
+    position:absolute; left:0; right:0; bottom:0; padding:20px;
+    transform:translateY(8px); transition:transform .4s ease;
+    background:linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+  }
+  .card-name{font-size:0.95rem; letter-spacing:0.04em; margin-bottom:4px;}
+  .card-meta{display:flex; justify-content:space-between; align-items:center;}
+  .card-price{font-size:0.85rem; color:var(--pink);}
+  .card-code{font-size:0.62rem; color:var(--smoke-light);}
+  .card-swatches{display:flex; gap:6px; margin-top:10px;}
+  .swatch{width:14px; height:14px; border-radius:50%; border:1px solid rgba(255,255,255,0.4); cursor:pointer; transition:transform .2s;}
+  .swatch:hover{transform:scale(1.25);}
+  .card-quick{
+    position:absolute; top:16px; right:16px; width:38px; height:38px;
+    border:1px solid rgba(255,255,255,0.3); border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; transform:translateY(-6px); transition:all .3s ease;
+    backdrop-filter:blur(6px); font-size:0.9rem;
+  }
+  .card:hover .card-quick{opacity:1; transform:translateY(0);}
+  .card-quick:hover{background:var(--white); color:var(--black);}
+
+  /* ---------- ETHEREAL WORLD ---------- */
+  .world-section{background:var(--black-soft); padding-left:0; padding-right:0;}
+  .world-head{padding:0 5vw; margin-bottom:54px;}
+  .world-scroll{
+    display:flex; gap:2px; overflow-x:auto; padding:0 5vw 20px; scroll-snap-type:x proximity;
+    scrollbar-width:none;
+  }
+  .world-scroll::-webkit-scrollbar{display:none;}
+  .world-item{
+    position:relative; min-width:340px; height:480px; flex-shrink:0; scroll-snap-align:start;
+    overflow:hidden; background:#0a0606;
+  }
+  .world-item .wv{
+    position:absolute; inset:0; display:flex; align-items:flex-end; padding:24px;
+    transition:transform .6s cubic-bezier(.16,1,.3,1);
+  }
+  .world-item:hover .wv{transform:scale(1.05);}
+  .world-cap{position:relative; z-index:2;}
+  .world-cap .mono{font-size:0.62rem; color:var(--pink); display:block; margin-bottom:6px;}
+  .world-cap .title{font-family:'Anton',sans-serif; font-size:1.3rem;}
+
+  /* ---------- LOOKBOOK ---------- */
+  .lookbook-row{
+    display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;
+    margin-bottom:140px;
+  }
+  .lookbook-row:nth-child(even){direction:rtl;}
+  .lookbook-row:nth-child(even) > *{direction:ltr;}
+  @media(max-width:900px){.lookbook-row{grid-template-columns:1fr; gap:30px;}}
+  .lb-visual{
+    aspect-ratio:4/5; position:relative; overflow:hidden; background:#0a0606;
+  }
+  .lb-visual .lv{position:absolute; inset:0; display:flex; align-items:center; justify-content:center;}
+  .lb-caption{display:flex; flex-direction:column; gap:18px;}
+  .lb-loc{font-size:0.7rem; letter-spacing:0.25em; color:var(--pink);}
+  .lb-title{font-family:'Anton',sans-serif; font-size:clamp(1.8rem,4vw,3rem); line-height:1;}
+  .lb-text{color:var(--smoke-light); font-weight:300; font-size:0.95rem; line-height:1.7; max-width:420px;}
+
+  /* ---------- VISION / STORY ---------- */
+  .vision-section{background:radial-gradient(ellipse at 50% 0%, #100707 0%, #000 60%);}
+  .vision-grid{display:grid; grid-template-columns:1fr 1fr; gap:80px;}
+  @media(max-width:900px){.vision-grid{grid-template-columns:1fr; gap:50px;}}
+  .vision-text{font-size:1.15rem; line-height:1.85; color:#d8d8d8; font-weight:300; max-width:520px;}
+  .vision-text strong{color:var(--white); font-weight:500;}
+  .timeline{position:relative; padding-left:36px;}
+  .timeline::before{content:''; position:absolute; left:0; top:6px; bottom:6px; width:1px; background:var(--smoke);}
+  .tl-item{position:relative; padding-bottom:46px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:''; position:absolute; left:-40px; top:4px; width:9px; height:9px;
+    border-radius:50%; background:var(--red-bright); box-shadow:0 0 12px var(--red-bright);
+  }
+  .tl-year{font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--pink); margin-bottom:8px; display:block;}
+  .tl-title{font-size:1.15rem; margin-bottom:6px;}
+  .tl-desc{font-size:0.88rem; color:var(--smoke-light); font-weight:300; line-height:1.6; max-width:380px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:90px 5vw 40px; border-top:1px solid var(--line); background:var(--black-raised);}
+  .footer-top{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:50px; margin-bottom:80px;}
+  @media(max-width:800px){.footer-top{grid-template-columns:1fr 1fr; gap:36px;}}
+  .footer-logo{font-family:'Anton',sans-serif; font-size:2rem; margin-bottom:18px;}
+  .footer-blurb{color:var(--smoke-light); font-size:0.85rem; line-height:1.6; max-width:280px; font-weight:300;}
+  .footer-col-title{font-size:0.7rem; letter-spacing:0.2em; color:var(--pink); margin-bottom:18px;}
+  .footer-col a{display:block; font-size:0.86rem; color:#c9c9c9; margin-bottom:12px; transition:color .25s, padding-left .25s;}
+  .footer-col a:hover{color:var(--white); padding-left:6px;}
+  .newsletter{display:flex; border-bottom:1px solid var(--smoke); padding-bottom:10px; margin-top:6px;}
+  .newsletter input{
+    background:none; border:none; color:var(--white); font-size:0.85rem; flex:1; font-family:inherit;
+  }
+  .newsletter input::placeholder{color:var(--smoke-light);}
+  .footer-bottom{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;
+    padding-top:30px; border-top:1px solid var(--line);
+    font-size:0.7rem; color:var(--smoke-light); letter-spacing:0.05em;
+  }
+  .coord-strip{font-family:'JetBrains Mono',monospace; letter-spacing:0.1em;}
+
+  /* ---------- CART DRAWER ---------- */
+  .overlay{position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:300; opacity:0; pointer-events:none; transition:opacity .4s ease; backdrop-filter:blur(2px);}
+  .overlay.active{opacity:1; pointer-events:auto;}
+  .drawer{
+    position:fixed; top:0; right:0; bottom:0; width:min(440px,100%); background:var(--black-raised);
+    z-index:301; transform:translateX(100%); transition:transform .5s cubic-bezier(.16,1,.3,1);
+    display:flex; flex-direction:column; border-left:1px solid var(--line);
+  }
+  .drawer.active{transform:translateX(0);}
+  .drawer-head{display:flex; justify-content:space-between; align-items:center; padding:26px 28px; border-bottom:1px solid var(--line);}
+  .drawer-head h3{font-family:'Anton',sans-serif; font-size:1.1rem; letter-spacing:0.06em;}
+  .drawer-close{font-size:1.3rem; width:32px; height:32px; display:flex; align-items:center; justify-content:center;}
+  .drawer-body{flex:1; overflow-y:auto; padding:20px 28px;}
+  .drawer-empty{color:var(--smoke-light); font-size:0.85rem; text-align:center; padding:60px 0; font-weight:300;}
+  .cart-item{display:flex; gap:16px; padding:18px 0; border-bottom:1px solid var(--line); align-items:center;}
+  .cart-thumb{width:70px; height:84px; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-family:'Anton',sans-serif; font-size:1.2rem;}
+  .cart-info{flex:1;}
+  .cart-info .nm{font-size:0.85rem; margin-bottom:4px;}
+  .cart-info .vr{font-size:0.7rem; color:var(--smoke-light);}
+  .cart-info .pr{font-size:0.82rem; color:var(--pink); margin-top:6px;}
+  .cart-remove{font-size:0.68rem; color:var(--smoke-light); text-decoration:underline; margin-top:6px;}
+  .drawer-foot{padding:24px 28px; border-top:1px solid var(--line);}
+  .drawer-total{display:flex; justify-content:space-between; margin-bottom:18px; font-size:0.95rem;}
+  .checkout-btn{width:100%; padding:18px; background:var(--white); color:var(--black); letter-spacing:0.15em; font-size:0.78rem; transition:background .3s;}
+  .checkout-btn:hover{background:var(--pink);}
+
+  /* ---------- QUICKVIEW MODAL ---------- */
+  .modal{
+    position:fixed; inset:0; z-index:400; display:flex; align-items:center; justify-content:center;
+    opacity:0; pointer-events:none; transition:opacity .4s ease; padding:24px;
+  }
+  .modal.active{opacity:1; pointer-events:auto;}
+  .modal-bg{position:absolute; inset:0; background:rgba(0,0,0,0.8); backdrop-filter:blur(6px);}
+  .modal-box{
+    position:relative; z-index:2; background:var(--black-raised); width:min(900px,100%); max-height:88vh; overflow-y:auto;
+    border:1px solid var(--line); display:grid; grid-template-columns:1fr 1fr;
+    transform:scale(0.94) translateY(20px); transition:transform .45s cubic-bezier(.16,1,.3,1);
+  }
+  .modal.active .modal-box{transform:scale(1) translateY(0);}
+  @media(max-width:700px){.modal-box{grid-template-columns:1fr;}}
+  .modal-visual{aspect-ratio:1; display:flex; align-items:center; justify-content:center; position:relative;}
+  .modal-info{padding:38px; display:flex; flex-direction:column;}
+  .modal-close{position:absolute; top:18px; right:18px; z-index:3; width:36px; height:36px; border-radius:50%; background:rgba(0,0,0,0.5); display:flex; align-items:center; justify-content:center; font-size:1.1rem;}
+  .modal-tag{font-size:0.68rem; color:var(--pink); letter-spacing:0.2em; margin-bottom:14px;}
+  .modal-title{font-family:'Anton',sans-serif; font-size:1.9rem; margin-bottom:12px; line-height:1.05;}
+  .modal-price{font-size:1.1rem; color:var(--pink); margin-bottom:20px;}
+  .modal-desc{font-size:0.86rem; color:#bdbdbd; line-height:1.7; font-weight:300; margin-bottom:26px;}
+  .opt-label{font-size:0.68rem; letter-spacing:0.15em; color:var(--smoke-light); margin-bottom:10px;}
+  .opt-row{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:24px;}
+  .size-opt{
+    padding:9px 16px; border:1px solid var(--smoke); font-size:0.78rem; transition:all .25s;
+  }
+  .size-opt.active, .size-opt:hover{border-color:var(--white); background:var(--white); color:var(--black);}
+  .color-opt{width:28px; height:28px; border-radius:50%; border:2px solid transparent; cursor:pointer; position:relative;}
+  .color-opt.active{border-color:var(--white);}
+  .modal-add{margin-top:auto; padding:18px; background:var(--white); color:var(--black); letter-spacing:0.15em; font-size:0.78rem; transition:background .3s; position:relative; overflow:hidden;}
+  .modal-add:hover{background:var(--pink);}
+  .modal-add.added{background:var(--red-bright); color:var(--white);}
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed; bottom:30px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:var(--white); color:var(--black); padding:14px 26px; font-size:0.8rem; letter-spacing:0.05em;
+    z-index:500; opacity:0; transition:all .4s cubic-bezier(.16,1,.3,1); pointer-events:none;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  @media (max-width:720px){
+    .nav-links{display:none;}
+    section{padding:90px 6vw;}
+    .lookbook-row{margin-bottom:80px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001s !important; transition-duration:0.001s !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="noise"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+<div class="toast" id="toast"></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-logo display">ETHEREAL</div>
+  <div class="nav-links">
+    <a href="#collection">Collection</a>
+    <a href="#world">Ethereal World</a>
+    <a href="#lookbook">Lookbook</a>
+    <a href="#vision">Vision</a>
+  </div>
+  <div class="nav-icons">
+    <button id="searchBtn" aria-label="Search">⌕</button>
+    <button id="wishBtn" aria-label="Wishlist">♡ <span id="wishCount" class="bag-count" style="display:none">0</span></button>
+    <button id="cartBtn" aria-label="Open cart">BAG <span id="cartCount" class="bag-count" style="display:none">0</span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding:0;">
+  <canvas id="particles"></canvas>
+  <div class="hero-grain"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow mono" id="eyebrow">01.2921° S — NAIROBI</span>
+    <h1 class="hero-title display" id="heroTitle">
+      <span class="line"><span>ETHEREAL</span></span>
+      <span class="line"><span>APPAREL</span></span>
+    </h1>
+    <p class="hero-sub" id="heroSub">Beyond Reality. <em>Below the surface.</em></p>
+    <div class="hero-ctas" id="heroCtas">
+      <a href="#collection" class="btn"><span>[ SHOP NOW ]</span></a>
+      <a href="#world" class="btn btn-outline"><span>[ EXPLORE COLLECTION ]</span></a>
+    </div>
+  </div>
+  <div class="scroll-cue" id="scrollCue">
+    <span class="coord mono">SCROLL</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<!-- COLLECTION -->
+<section id="collection">
+  <div class="section-head reveal">
+    <div>
+      <span class="section-tag mono">DROP 001 — THE VOID COLLECTION</span>
+      <h2 class="section-title display">Collection</h2>
+    </div>
+    <p class="section-desc">Constructed for those who move between worlds. Limited runs, no restocks, every piece numbered.</p>
+  </div>
+
+  <div class="filters reveal" id="filters"></div>
+  <div class="grid" id="productGrid"></div>
+</section>
+
+<!-- ETHEREAL WORLD -->
+<section id="world" class="world-section">
+  <div class="world-head section-head reveal">
+    <div>
+      <span class="section-tag mono">NAIROBI AFTER DARK</span>
+      <h2 class="section-title display">Ethereal World</h2>
+    </div>
+    <p class="section-desc">CBD rooftops, Westlands at midnight, Two Rivers chrome. The city is the runway.</p>
+  </div>
+  <div class="world-scroll reveal" id="worldScroll"></div>
+</section>
+
+<!-- LOOKBOOK -->
+<section id="lookbook">
+  <div class="section-head reveal">
+    <div>
+      <span class="section-tag mono">SS26 EDITORIAL</span>
+      <h2 class="section-title display">Lookbook</h2>
+    </div>
+    <p class="section-desc">Shot across Nairobi — KICC, Westlands, the rooftops nobody talks about.</p>
+  </div>
+  <div id="lookbookRows"></div>
+</section>
+
+<!-- VISION -->
+<section id="vision" class="vision-section">
+  <div class="section-head reveal">
+    <div>
+      <span class="section-tag mono">THE MANIFESTO</span>
+      <h2 class="section-title display">Our Vision</h2>
+    </div>
+  </div>
+  <div class="vision-grid">
+    <p class="vision-text reveal">
+      ETHEREAL APPAREL was built to represent <strong>ambition, individuality, and a mindset beyond limitations.</strong>
+      <br><br>
+      We started in Nairobi's CBD with nothing but a vision and a refusal to follow. Every piece we make carries that same defiance — garments for people who exist between the physical and the spiritual, the streets and something higher.
+      <br><br>
+      This isn't fast fashion. This is <strong>a frequency.</strong> Limited drops. No restocks. Made for those who were never meant to blend in.
+    </p>
+    <div class="timeline reveal" id="timeline"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo display">ETHEREAL</div>
+      <p class="footer-blurb">Luxury streetwear born in Nairobi's underground. Beyond reality, below the surface.</p>
+      <div class="newsletter">
+        <input type="email" placeholder="your@email.com" aria-label="Email for newsletter">
+        <button id="subscribeBtn" aria-label="Subscribe">→</button>
+      </div>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title mono">SHOP</div>
+      <a href="#collection">Hoodies</a>
+      <a href="#collection">Long Sleeves</a>
+      <a href="#collection">Sweatpants</a>
+      <a href="#collection">Skullcaps</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title mono">EXPLORE</div>
+      <a href="#world">Ethereal World</a>
+      <a href="#lookbook">Lookbook</a>
+      <a href="#vision">Our Vision</a>
+      <a href="#">Order Tracking</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title mono">CONNECT</div>
+      <a href="#">Instagram</a>
+      <a href="#">TikTok</a>
+      <a href="#">WhatsApp</a>
+      <a href="#">Support</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 ETHEREAL APPAREL. ALL RIGHTS RESERVED.</span>
+    <span class="coord-strip">1.2921° S, 36.8219° E — NAIROBI</span>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="overlay"></div>
+<div class="drawer" id="cartDrawer" aria-label="Shopping bag">
+  <div class="drawer-head">
+    <h3>YOUR BAG</h3>
+    <button class="drawer-close" id="drawerClose" aria-label="Close bag">×</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot">
+    <div class="drawer-total"><span>SUBTOTAL</span><span id="cartTotal">KSh 0</span></div>
+    <button class="checkout-btn">[ CHECKOUT ]</button>
+  </div>
+</div>
+
+<!-- QUICKVIEW MODAL -->
+<div class="modal" id="quickview">
+  <div class="modal-bg" id="modalBg"></div>
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="Close quick view">×</button>
+    <div class="modal-visual" id="modalVisual"></div>
+    <div class="modal-info" id="modalInfo"></div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   DATA
+========================================================= */
+const COLORWAYS = {
+  black:  {hex:'#1a1a1a', label:'Black'},
+  white:  {hex:'#e8e8e8', label:'White'},
+  red:    {hex:'#5A0000', label:'Dark Red'},
+  pink:   {hex:'#F3B6C4', label:'Soft Pink'}
+};
+
+const CATEGORIES = ['ALL','HOODIES','LONG SLEEVES','SHORT SLEEVES','SWEATPANTS','SKULLCAPS'];
+
+function buildProducts(){
+  const base = [
+    {cat:'HOODIES', name:'Void Hoodie', code:'EA-HD-01', price:9800, colors:['black','white','red','pink'], glyph:'01'},
+    {cat:'HOODIES', name:'Wraith Hoodie', code:'EA-HD-02', price:10200, colors:['black','red'], glyph:'02'},
+    {cat:'LONG SLEEVES', name:'Specter Long Sleeve', code:'EA-LS-01', price:6500, colors:['black','white','pink'], glyph:'03'},
+    {cat:'LONG SLEEVES', name:'Hollow Long Sleeve', code:'EA-LS-02', price:6800, colors:['black','white','red','pink'], glyph:'04'},
+    {cat:'SHORT SLEEVES', name:'Ascend Tee', code:'EA-SS-01', price:4200, colors:['black','white','red','pink'], glyph:'05'},
+    {cat:'SHORT SLEEVES', name:'Vapor Tee', code:'EA-SS-02', price:4500, colors:['black','white'], glyph:'06'},
+    {cat:'SWEATPANTS', name:'Drift Sweatpants — Baggy', code:'EA-SP-01', price:8200, colors:['black','red'], glyph:'07'},
+    {cat:'SWEATPANTS', name:'Form Sweatpants — Regular', code:'EA-SP-02', price:7600, colors:['black','white','pink'], glyph:'08'},
+    {cat:'SKULLCAPS', name:'Eclipse Skullcap', code:'EA-SK-01', price:2400, colors:['black','white','red','pink'], glyph:'09'},
+  ];
+  return base;
+}
+const PRODUCTS = buildProducts();
+
+const WORLD_ITEMS = [
+  {loc:'NAIROBI CBD', title:'Concrete Frequencies', tint:'linear-gradient(135deg,#1a0000,#000)'},
+  {loc:'KICC ROOFTOP', title:'Above The Static', tint:'linear-gradient(135deg,#0d0d0d,#000)'},
+  {loc:'WESTLANDS', title:'Neon Liturgy', tint:'linear-gradient(135deg,#2a0a0a,#000)'},
+  {loc:'TWO RIVERS', title:'Chrome & Silence', tint:'linear-gradient(135deg,#150505,#000)'},
+  {loc:'NIGHT STREETS', title:'After Hours Doctrine', tint:'linear-gradient(135deg,#1f0303,#000)'},
+  {loc:'CBD ROOFTOPS', title:'Skyline Ritual', tint:'linear-gradient(135deg,#0a0a0a,#000)'},
+];
+
+const LOOKBOOK = [
+  {loc:'KICC — NAIROBI', title:'Ascension', model:'Male', text:'Shot at golden hour, 200 meters above the city that built us. The Wraith Hoodie in Dark Red against raw concrete.'},
+  {loc:'WESTLANDS, NIGHT', title:'Frequency', model:'Female', text:'Neon-soaked streets after midnight. The Hollow Long Sleeve in Soft Pink — soft fabric, hard city.'},
+  {loc:'TWO RIVERS', title:'Static Bloom', model:'Female', text:'Luxury retail meets underground fit. Drift Sweatpants paired with the Eclipse Skullcap.'},
+  {loc:'CBD ROOFTOP', title:'Beyond Reality', model:'Male', text:'Where the brand was born. The Void Hoodie, shot at the edge of a rooftop nobody else climbs.'},
+];
+
+const TIMELINE = [
+  {year:'2023', title:'The First Frequency', desc:'ETHEREAL began as sketches in a CBD apartment — a refusal to make clothes that looked like everyone else\'s.'},
+  {year:'2024', title:'Underground Recognition', desc:'Word spread through Nairobi\'s street culture before a single ad ran. Drop 000 sold out in hours.'},
+  {year:'2025', title:'Beyond The City', desc:'Pieces started showing up outside Kenya — worn by people who found us through word alone.'},
+  {year:'2026', title:'The Void Collection', desc:'Our most ambitious drop yet. Premium fabrics, limited counts, a identity fully realized.'},
+];
+
+/* =========================================================
+   STATE
+========================================================= */
+let cart = [];
+let wishlist = new Set();
+let activeFilter = 'ALL';
+
+/* =========================================================
+   RENDER: MARQUEE
+========================================================= */
+function renderMarquee(){
+  const words = ['ETHEREAL APPAREL','BEYOND REALITY','NAIROBI','LIMITED DROPS','NO RESTOCKS','UNDERGROUND LUXURY'];
+  let html = '';
+  for(let r=0;r<2;r++){
+    words.forEach((w,i)=>{
+      html += `<span class="${i%3===0?'solid':''}">${w} <span style="color:var(--smoke)">/</span></span>`;
+    });
+  }
+  document.getElementById('marqueeTrack').innerHTML = html;
+}
+renderMarquee();
+
+/* =========================================================
+   RENDER: FILTERS + GRID
+========================================================= */
+function renderFilters(){
+  const wrap = document.getElementById('filters');
+  wrap.innerHTML = CATEGORIES.map(c =>
+    `<button class="filter-btn ${c===activeFilter?'active':''}" data-cat="${c}">${c}</button>`
+  ).join('');
+  wrap.querySelectorAll('.filter-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      activeFilter = btn.dataset.cat;
+      renderFilters();
+      renderGrid();
+    });
+  });
+}
+
+function productCardHTML(p, idx){
+  const swatches = p.colors.map(c=>`<span class="swatch" style="background:${COLORWAYS[c].hex}" data-color="${c}" title="${COLORWAYS[c].label}"></span>`).join('');
+  return `
+  <div class="card" data-idx="${idx}">
+    <div class="card-tint" style="background:radial-gradient(circle at 30% 20%, ${COLORWAYS[p.colors[0]].hex}33, transparent 60%)"></div>
+    <div class="card-visual">
+      <div class="card-mark display">${p.glyph}</div>
+    </div>
+    <button class="card-quick" data-idx="${idx}" aria-label="Quick view ${p.name}">⊕</button>
+    <div class="card-info">
+      <div class="card-name">${p.name}</div>
+      <div class="card-meta">
+        <span class="card-price mono">KSh ${p.price.toLocaleString()}</span>
+        <span class="card-code mono">${p.code}</span>
+      </div>
+      <div class="card-swatches">${swatches}</div>
+    </div>
+  </div>`;
+}
+
+function renderGrid(){
+  const grid = document.getElementById('productGrid');
+  const filtered = activeFilter==='ALL' ? PRODUCTS : PRODUCTS.filter(p=>p.cat===activeFilter);
+  grid.innerHTML = filtered.map((p)=>productCardHTML(p, PRODUCTS.indexOf(p))).join('');
+
+  grid.querySelectorAll('.card-quick').forEach(btn=>{
+    btn.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      openQuickview(parseInt(btn.dataset.idx));
+    });
+  });
+  grid.querySelectorAll('.card').forEach(card=>{
+    card.addEventListener('click', ()=> openQuickview(parseInt(card.dataset.idx)));
+  });
+  grid.querySelectorAll('.swatch').forEach(sw=>{
+    sw.addEventListener('click', (e)=> e.stopPropagation());
+  });
+  observeReveals();
+}
+
+/* =========================================================
+   RENDER: ETHEREAL WORLD
+========================================================= */
+function renderWorld(){
+  const wrap = document.getElementById('worldScroll');
+  wrap.innerHTML = WORLD_ITEMS.map(item => `
+    <div class="world-item">
+      <div class="wv" style="background:${item.tint}"></div>
+      <div class="world-cap">
+        <span class="mono">${item.loc}</span>
+        <div class="title display">${item.title}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* =========================================================
+   RENDER: LOOKBOOK
+========================================================= */
+function renderLookbook(){
+  const wrap = document.getElementById('lookbookRows');
+  wrap.innerHTML = LOOKBOOK.map((l)=>`
+    <div class="lookbook-row reveal">
+      <div class="lb-visual">
+        <div class="lv" style="background:radial-gradient(circle at 50% 30%, #2a0a0a, #050000)">
+          <span class="display" style="font-size:5rem; opacity:0.15;">${l.model.toUpperCase()}</span>
+        </div>
+      </div>
+      <div class="lb-caption">
+        <span class="lb-loc mono">${l.loc} — ${l.model.toUpperCase()}</span>
+        <h3 class="lb-title display">${l.title}</h3>
+        <p class="lb-text">${l.text}</p>
+      </div>
+    </div>
+  `).join('');
+  observeReveals();
+}
+
+/* =========================================================
+   RENDER: TIMELINE
+========================================================= */
+function renderTimeline(){
+  const wrap = document.getElementById('timeline');
+  wrap.innerHTML = TIMELINE.map(t=>`
+    <div class="tl-item">
+      <span class="tl-year mono">${t.year}</span>
+      <div class="tl-title display" style="font-size:1.05rem;">${t.title}</div>
+      <p class="tl-desc">${t.desc}</p>
+    </div>
+  `).join('');
+}
+
+/* =========================================================
+   QUICKVIEW MODAL
+========================================================= */
+let currentProduct = null;
+let selectedColor = null;
+let selectedSize = null;
+
+function openQuickview(idx){
+  currentProduct = PRODUCTS[idx];
+  selectedColor = currentProduct.colors[0];
+  selectedSize = 'M';
+
+  document.getElementById('modalVisual').innerHTML = `
+    <div style="position:absolute;inset:0;background:radial-gradient(circle at 40% 30%, ${COLORWAYS[selectedColor].hex}55, #050000 75%)"></div>
+    <div class="display" style="position:relative;z-index:1;font-size:6rem;opacity:0.25;" id="modalGlyph">${currentProduct.glyph}</div>
+  `;
+
+  document.getElementById('modalInfo').innerHTML = `
+    <span class="modal-tag mono">${currentProduct.cat} — ${currentProduct.code}</span>
+    <h3 class="modal-title display">${currentProduct.name}</h3>
+    <div class="modal-price mono">KSh ${currentProduct.price.toLocaleString()}</div>
+    <p class="modal-desc">Cut from heavyweight premium fabric and finished with tonal hardware. Constructed in limited counts — once this run is gone, it does not return. Part of the Void Collection.</p>
+
+    <div class="opt-label mono">COLOR — <span id="colorLabel">${COLORWAYS[selectedColor].label}</span></div>
+    <div class="opt-row" id="colorOpts">
+      ${currentProduct.colors.map(c=>`<button class="color-opt ${c===selectedColor?'active':''}" data-color="${c}" style="background:${COLORWAYS[c].hex}" aria-label="${COLORWAYS[c].label}"></button>`).join('')}
+    </div>
+
+    <div class="opt-label mono">SIZE</div>
+    <div class="opt-row" id="sizeOpts">
+      ${['S','M','L','XL'].map(s=>`<button class="size-opt ${s===selectedSize?'active':''}" data-size="${s}">${s}</button>`).join('')}
+    </div>
+
+    <button class="modal-add" id="modalAddBtn"><span>[ ADD TO BAG ]</span></button>
+  `;
+
+  document.getElementById('colorOpts').querySelectorAll('.color-opt').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      selectedColor = btn.dataset.color;
+      document.getElementById('colorOpts').querySelectorAll('.color-opt').forEach(b=>b.classList.toggle('active', b===btn));
+      document.getElementById('colorLabel').textContent = COLORWAYS[selectedColor].label;
+      document.getElementById('modalVisual').firstElementChild.style.background = `radial-gradient(circle at 40% 30%, ${COLORWAYS[selectedColor].hex}55, #050000 75%)`;
+    });
+  });
+  document.getElementById('sizeOpts').querySelectorAll('.size-opt').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      selectedSize = btn.dataset.size;
+      document.getElementById('sizeOpts').querySelectorAll('.size-opt').forEach(b=>b.classList.toggle('active', b===btn));
+    });
+  });
+  document.getElementById('modalAddBtn').addEventListener('click', (e)=>{
+    addToCart(currentProduct, selectedColor, selectedSize);
+    const btn = e.currentTarget;
+    btn.classList.add('added');
+    btn.querySelector('span').textContent = '[ ADDED ✓ ]';
+    setTimeout(()=>{ btn.classList.remove('added'); btn.querySelector('span').textContent='[ ADD TO BAG ]'; }, 1400);
+  });
+
+  document.getElementById('quickview').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeQuickview(){
+  document.getElementById('quickview').classList.remove('active');
+  document.body.style.overflow = '';
+}
+document.getElementById('modalClose').addEventListener('click', closeQuickview);
+document.getElementById('modalBg').addEventListener('click', closeQuickview);
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeQuickview(); closeCart(); } });
+
+/* =========================================================
+   CART
+========================================================= */
+function addToCart(product, color, size){
+  cart.push({...product, color, size, lineId: Date.now()+Math.random()});
+  renderCart();
+  showToast(`${product.name} added to bag`);
+}
+function removeFromCart(lineId){
+  cart = cart.filter(i=>i.lineId !== lineId);
+  renderCart();
+}
+function renderCart(){
+  const body = document.getElementById('drawerBody');
+  const countEl = document.getElementById('cartCount');
+  if(cart.length===0){
+    body.innerHTML = `<div class="drawer-empty">Your bag is empty.<br>The void awaits filling.</div>`;
+    countEl.style.display='none';
+  } else {
+    body.innerHTML = cart.map(item=>`
+      <div class="cart-item">
+        <div class="cart-thumb display" style="background:radial-gradient(circle at 40% 30%, ${COLORWAYS[item.color].hex}66, #050000)">${item.glyph}</div>
+        <div class="cart-info">
+          <div class="nm">${item.name}</div>
+          <div class="vr mono">${COLORWAYS[item.color].label.toUpperCase()} / ${item.size}</div>
+          <div class="pr mono">KSh ${item.price.toLocaleString()}</div>
+          <div class="cart-remove" data-id="${item.lineId}">Remove</div>
+        </div>
+      </div>
+    `).join('');
+    body.querySelectorAll('.cart-remove').forEach(btn=>{
+      btn.addEventListener('click', ()=> removeFromCart(parseFloat(btn.dataset.id)));
+    });
+    countEl.style.display='flex';
+    countEl.textContent = cart.length;
+  }
+  const total = cart.reduce((s,i)=>s+i.price,0);
+  document.getElementById('cartTotal').textContent = `KSh ${total.toLocaleString()}`;
+}
+function openCart(){ document.getElementById('cartDrawer').classList.add('active'); document.getElementById('overlay').classList.add('active'); }
+function closeCart(){ document.getElementById('cartDrawer').classList.remove('active'); document.getElementById('overlay').classList.remove('active'); }
+document.getElementById('cartBtn').addEventListener('click', openCart);
+document.getElementById('drawerClose').addEventListener('click', closeCart);
+document.getElementById('overlay').addEventListener('click', closeCart);
+
+/* =========================================================
+   WISHLIST
+========================================================= */
+document.getElementById('wishBtn').addEventListener('click', ()=>{
+  showToast(wishlist.size>0 ? `${wishlist.size} item(s) in wishlist` : 'Tap the ♡ on any product to save it');
+});
+
+/* =========================================================
+   NEWSLETTER + SEARCH (lightweight stubs)
+========================================================= */
+document.getElementById('subscribeBtn').addEventListener('click', ()=>{
+  const input = document.querySelector('.newsletter input');
+  if(input.value && input.value.includes('@')){
+    showToast('Welcome to the frequency.');
+    input.value='';
+  } else {
+    showToast('Enter a valid email');
+  }
+});
+document.getElementById('searchBtn').addEventListener('click', ()=>{
+  document.getElementById('collection').scrollIntoView({behavior:'smooth'});
+  showToast('Search the collection below');
+});
+
+/* =========================================================
+   TOAST
+========================================================= */
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> t.classList.remove('show'), 2400);
+}
+
+/* =========================================================
+   NAV scroll state
+========================================================= */
+window.addEventListener('scroll', ()=>{
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+}, {passive:true});
+
+/* =========================================================
+   CURSOR GLOW
+========================================================= */
+const glow = document.getElementById('cursorGlow');
+let mouseX=window.innerWidth/2, mouseY=window.innerHeight/2;
+window.addEventListener('mousemove', e=>{
+  mouseX = e.clientX; mouseY = e.clientY;
+});
+function animateGlow(){
+  glow.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%,-50%)`;
+  requestAnimationFrame(animateGlow);
+}
+animateGlow();
+
+/* =========================================================
+   HERO PARTICLE CANVAS (mouse-reactive smoke/particles)
+========================================================= */
+(function(){
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let w,h, particles=[];
+  let mx=0.5, my=0.5;
+
+  function resize(){
+    w = canvas.width = canvas.offsetWidth * devicePixelRatio;
+    h = canvas.height = canvas.offsetHeight * devicePixelRatio;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const count = reduced ? 0 : (window.innerWidth < 700 ? 45 : 100);
+
+  for(let i=0;i<count;i++){
+    particles.push({
+      x: Math.random()*w,
+      y: Math.random()*h,
+      r: Math.random()*1.8 + 0.4,
+      baseX: 0, baseY: 0,
+      speedY: (Math.random()*0.4+0.1) * devicePixelRatio,
+      drift: Math.random()*0.6 - 0.3,
+      hue: Math.random() > 0.82 ? 'pink' : 'white',
+      alpha: Math.random()*0.5+0.15
+    });
+  }
+
+  document.querySelector('.hero').addEventListener('mousemove', (e)=>{
+    const rect = canvas.getBoundingClientRect();
+    mx = (e.clientX - rect.left) / rect.width;
+    my = (e.clientY - rect.top) / rect.height;
+  });
+
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+
+    // mouse-reactive glow
+    const gx = mx*w, gy = my*h;
+    const grad = ctx.createRadialGradient(gx,gy,0,gx,gy,w*0.35);
+    grad.addColorStop(0,'rgba(90,0,0,0.20)');
+    grad.addColorStop(0.5,'rgba(243,182,196,0.05)');
+    grad.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0,0,w,h);
+
+    particles.forEach(p=>{
+      p.y -= p.speedY;
+      p.x += p.drift * 0.3 + (mx-0.5)*0.15;
+      if(p.y < -10) { p.y = h+10; p.x = Math.random()*w; }
+      if(p.x < -10) p.x = w+10;
+      if(p.x > w+10) p.x = -10;
+
+      const dx = p.x - gx, dy = p.y - gy;
+      const dist = Math.sqrt(dx*dx+dy*dy);
+      const boost = dist < w*0.25 ? (1 - dist/(w*0.25)) : 0;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r + boost*1.5, 0, Math.PI*2);
+      ctx.fillStyle = p.hue==='pink'
+        ? `rgba(243,182,196,${p.alpha + boost*0.4})`
+        : `rgba(255,255,255,${p.alpha*0.7 + boost*0.3})`;
+      ctx.fill();
+    });
+
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* =========================================================
+   HERO INTRO ANIMATION (cinematic reveal)
+========================================================= */
+window.addEventListener('load', ()=>{
+  const tl = [
+    {el:'#eyebrow', delay:200},
+  ];
+  document.getElementById('eyebrow').style.transition = 'opacity .9s ease';
+  setTimeout(()=> document.getElementById('eyebrow').style.opacity = 1, 200);
+
+  document.querySelectorAll('.hero-title .line span').forEach((span,i)=>{
+    span.style.transition = 'transform 1s cubic-bezier(.16,1,.3,1), opacity 1s ease';
+    setTimeout(()=>{
+      span.style.transform = 'translateY(0)';
+      span.style.opacity = 1;
+    }, 450 + i*180);
+  });
+
+  const sub = document.getElementById('heroSub');
+  sub.style.transition = 'opacity 1s ease, transform 1s ease';
+  sub.style.transform = 'translateY(10px)';
+  setTimeout(()=>{ sub.style.opacity = 1; sub.style.transform='translateY(0)'; }, 1000);
+
+  const ctas = document.getElementById('heroCtas');
+  ctas.style.transition = 'opacity 1s ease, transform 1s ease';
+  ctas.style.transform = 'translateY(10px)';
+  setTimeout(()=>{ ctas.style.opacity = 1; ctas.style.transform='translateY(0)'; }, 1250);
+
+  const cue = document.getElementById('scrollCue');
+  cue.style.transition = 'opacity 1s ease';
+  setTimeout(()=> cue.style.opacity = 1, 1600);
+});
+
+/* logo morph + fade scroll cue on scroll */
+window.addEventListener('scroll', ()=>{
+  const scrolled = window.scrollY;
+  const cue = document.getElementById('scrollCue');
+  cue.style.opacity = Math.max(0, 1 - scrolled/200);
+  const title = document.getElementById('heroTitle');
+  if(title){
+    const fade = Math.max(0, 1 - scrolled/500);
+    title.style.opacity = fade;
+    title.style.transform = `translateY(${scrolled*0.25}px) scale(${1 - scrolled*0.0003})`;
+  }
+}, {passive:true});
+
+/* =========================================================
+   SCROLL REVEAL OBSERVER
+========================================================= */
+function observeReveals(){
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el=> io.observe(el));
+}
+
+/* =========================================================
+   INIT
+========================================================= */
+renderFilters();
+renderGrid();
+renderWorld();
+renderLookbook();
+renderTimeline();
+renderCart();
+observeReveals();
+</script>
+
+</body>
+</html>
